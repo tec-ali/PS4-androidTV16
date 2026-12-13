@@ -2,49 +2,242 @@
  * sys.S — raw Orbis system call stubs for the boot payload.
  *
  * Orbis follows the FreeBSD amd64 convention: number in rax, 4th argument
- * in r10, carry flag set on failure with the errno in rax. Every stub here
- * returns -errno on failure so C code can simply test for "< 0".
+ * in r10. On failure the kernel sets CF and returns errno in rax; the stubs
+ * below turn that into -errno so C code only tests for "< 0".
  *
  * Part of PS4 Android TV — (c) 2026 Ali, MIT licence.
  */
 	.intel_syntax noprefix
 	.text
 
-.macro SYSCALL name, num
-	.globl \name
-	.type \name, @function
-\name:
-	mov rax, \num
+	.globl sys_read
+sys_read:
+	mov rax, 3
 	mov r10, rcx
 	syscall
 	jnc 1f
 	neg rax
 1:
 	ret
-.endm
 
-SYSCALL sys_read,         3
-SYSCALL sys_write,        4
-SYSCALL sys_open,         5
-SYSCALL sys_close,        6
-SYSCALL sys_unlink,       10
-SYSCALL sys_hen_kexec,    11    /* installed by the homebrew enabler */
-SYSCALL sys_getpid,       20
-SYSCALL sys_kill,         37
-SYSCALL sys_fsync,        95
-SYSCALL sys_rename,       128
-SYSCALL sys_linux_kexec,  153   /* installed by the ps4-kexec blob */
-SYSCALL sys_sysctl,       202
-SYSCALL sys_clock_gettime, 232
-SYSCALL sys_nanosleep,    240
-SYSCALL sys_thr_exit,     431
-SYSCALL sys_thr_new,      455
-SYSCALL sys_mmap,         477
-SYSCALL sys_lseek,        478
-SYSCALL sys_evf_open,     540
-SYSCALL sys_evf_close,    541
-SYSCALL sys_evf_cancel,   546
-SYSCALL sys_dynlib_dlsym, 591
-SYSCALL sys_dynlib_load,  594
+	.globl sys_write
+sys_write:
+	mov rax, 4
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_open
+sys_open:
+	mov rax, 5
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_close
+sys_close:
+	mov rax, 6
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_unlink
+sys_unlink:
+	mov rax, 10
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_hen_kexec
+sys_hen_kexec:
+	mov rax, 11
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_getpid
+sys_getpid:
+	mov rax, 20
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_kill
+sys_kill:
+	mov rax, 37
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_fsync
+sys_fsync:
+	mov rax, 95
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_rename
+sys_rename:
+	mov rax, 128
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_linux_kexec
+sys_linux_kexec:
+	mov rax, 153
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_sysctl
+sys_sysctl:
+	mov rax, 202
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_clock_gettime
+sys_clock_gettime:
+	mov rax, 232
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_nanosleep
+sys_nanosleep:
+	mov rax, 240
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_thr_exit
+sys_thr_exit:
+	mov rax, 431
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_thr_new
+sys_thr_new:
+	mov rax, 455
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_mmap
+sys_mmap:
+	mov rax, 477
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_lseek
+sys_lseek:
+	mov rax, 478
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_evf_open
+sys_evf_open:
+	mov rax, 540
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_evf_close
+sys_evf_close:
+	mov rax, 541
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_evf_cancel
+sys_evf_cancel:
+	mov rax, 546
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_dynlib_dlsym
+sys_dynlib_dlsym:
+	mov rax, 591
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
+
+	.globl sys_dynlib_load
+sys_dynlib_load:
+	mov rax, 594
+	mov r10, rcx
+	syscall
+	jnc 1f
+	neg rax
+1:
+	ret
 
 	.section .note.GNU-stack,"",@progbits
